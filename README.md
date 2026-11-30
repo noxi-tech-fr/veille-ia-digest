@@ -2,6 +2,8 @@
 
 Chaque matin à 7 h, un bot lit des dizaines de flux RSS, demande à **Gemini** d'en tirer l'essentiel et publie un résumé dans chaque salon thématique d'un **serveur Discord ouvert à tous**. Chaque membre choisit les sujets qu'il veut suivre, de l'IA générative au sport.
 
+[![Rejoindre le serveur Discord](https://img.shields.io/badge/Discord-Rejoindre%20Veille%20%26%20Co-5865F2?logo=discord&logoColor=white)](https://discord.gg/jHpq4nS7bb)
+
 > Projet n°1 de mon défi « 10 projets IA en 10 semaines ». Stack : Node.js, discord.js, API Gemini, GitHub Actions.
 
 ## Ce que fait le projet
