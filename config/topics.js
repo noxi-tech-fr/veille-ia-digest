@@ -156,7 +156,6 @@ export const topics = [
         feeds: [
           'https://www.blogdumoderateur.com/emploi/feed/',
           'https://www.francetvinfo.fr/economie/emploi.rss',
-          'https://www.letudiant.fr/rss/etudes.xml',
         ],
       },
       {
@@ -291,7 +290,7 @@ export const topics = [
         description: 'Romans, BD, manga et anime',
         feeds: [
           'https://www.lemonde.fr/livres/rss_full.xml',
-          'https://www.actualitte.com/feed',
+          'https://www.francetvinfo.fr/culture/livres.rss',
           'https://www.animenewsnetwork.com/news/rss.xml',
         ],
       },
@@ -313,7 +312,7 @@ export const topics = [
         title: 'Sport',
         description: 'Football, rugby, tennis et plus',
         feeds: [
-          'https://www.lequipe.fr/rss/actu_rss.xml',
+          'https://www.lemonde.fr/sport/rss_full.xml',
           'https://www.francetvinfo.fr/sports.rss',
         ],
       },

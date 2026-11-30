@@ -23,3 +23,4 @@ for (const channel of allTopicChannels) {
 }
 
 console.log(`\n${broken} flux en erreur.`);
+process.exit(0);

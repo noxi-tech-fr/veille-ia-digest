@@ -1,9 +1,7 @@
 import Parser from 'rss-parser';
 
-const parser = new Parser({
-  timeout: 15_000,
-  headers: { 'User-Agent': 'veille-ia-digest/1.0 (+https://github.com/noxi-tech-fr/veille-ia-digest)' },
-});
+const parser = new Parser();
+const USER_AGENT = 'Mozilla/5.0 (compatible; veille-ia-digest/1.0; +https://github.com/noxi-tech-fr/veille-ia-digest)';
 
 /** Supprime les balises HTML et compacte les espaces. */
 export function cleanText(html = '', max = 400) {
@@ -20,7 +18,18 @@ export function cleanText(html = '', max = 400) {
 
 /** Lit un flux RSS/Atom et renvoie des articles normalisés. */
 export async function fetchFeed(url) {
-  const feed = await parser.parseURL(url);
+  // On télécharge nous-mêmes avec un délai maximal : un site lent ou qui
+  // ne ferme pas la connexion ne bloque plus tout le digest.
+  const res = await fetch(url, {
+    headers: { 'User-Agent': USER_AGENT, Accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.8' },
+    redirect: 'follow',
+    signal: AbortSignal.timeout(15_000),
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const xml = (await res.text())
+    // Certains flux contiennent des « & » non échappés, que le parseur refuse.
+    .replace(/&(?!(?:[a-zA-Z][a-zA-Z0-9]*|#\d+|#x[0-9a-fA-F]+);)/g, '&amp;');
+  const feed = await parser.parseString(xml);
   const source = cleanText(feed.title || new URL(url).hostname, 60);
   return (feed.items || []).map((item) => ({
     title: cleanText(item.title, 200),

@@ -9,6 +9,7 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -20,6 +21,6 @@ jobs:
       - name: Vérifier les flux RSS
         run: npm run check-feeds
       - name: Digest à blanc (sans Discord ni Gemini)
-        run: npm run digest:dry -- 2>&1 | tail -n 80
+        run: npm run digest:dry
         env:
           ONLY: ia,france,gaming
