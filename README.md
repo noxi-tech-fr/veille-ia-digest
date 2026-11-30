@@ -8,7 +8,7 @@ Chaque matin à 7 h, un bot lit des dizaines de flux RSS, demande à **Gemini** 
 
 ## Ce que fait le projet
 
-- **Installation du serveur en une commande** : le bot crée les catégories, 22 salons de veille, les salons de discussion, un webhook par salon et les règles. Il active aussi le mode Communauté.
+- **Installation du serveur en une commande** : le bot crée les catégories, 18 salons de veille (50 flux RSS), les salons de discussion, un webhook par salon et les règles. Il active aussi le mode Communauté.
 - **Chacun suit ses sujets** : l'onboarding Discord demande aux nouveaux membres ce qui les intéresse et n'affiche que ces salons. On peut changer d'avis à tout moment dans « Salons et rôles ».
 - **Un digest par salon, tous les matins** : 5 actus maximum, chacune résumée en 1 ou 2 phrases avec un lien vers l'article.
 - **Sans serveur à héberger** : tout tourne dans GitHub Actions, gratuitement.
