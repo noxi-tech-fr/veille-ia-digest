@@ -49,9 +49,10 @@ const truncate = (s, n) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
 export function buildMessage(channel, digest, { date = new Date(), articleCount = 0, color = 0x5865f2 } = {}) {
   const lines = digest.points.map((p, i) => {
     const link = `[${truncate(p.article.source, 40)}](${p.article.link})`;
-    return `**${i + 1}. ${truncate(p.titre, 120)}**\n${truncate(p.resume, 350)} · ${link}`;
+    const resume = p.resume ? `${truncate(p.resume, 350)} · ` : '';
+    return `**${i + 1}. ${truncate(p.titre, 120)}**\n${resume}${link}`;
   });
-  const description = truncate([digest.intro, '', ...lines].join('\n\n').trim(), 4000);
+  const description = truncate([digest.intro, ...lines].filter(Boolean).join('\n\n'), 4000);
 
   return {
     username: `${WEBHOOK_NAME} · ${channel.title}`,

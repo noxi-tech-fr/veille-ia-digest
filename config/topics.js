@@ -154,7 +154,6 @@ export const topics = [
         title: 'Alternance & emploi',
         description: 'Marché de l’emploi, alternance, recrutement tech',
         feeds: [
-          'https://www.blogdumoderateur.com/emploi/feed/',
           'https://www.francetvinfo.fr/economie/emploi.rss',
         ],
       },
