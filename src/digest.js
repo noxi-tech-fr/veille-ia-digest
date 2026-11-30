@@ -18,7 +18,8 @@ const flag = (name, envName) => args.includes(`--${name}`) || ['1', 'true'].incl
 const DRY_RUN = flag('dry', 'DRY_RUN');
 const LOOKBACK_HOURS = Number(env.LOOKBACK_HOURS || 24);
 const MAX_POINTS = Number(env.MAX_POINTS || 5);
-const MODEL = env.GEMINI_MODEL || 'gemini-3.8-flash';
+// Modèle principal, puis modèle(s) de secours si Gemini est surchargé.
+const MODEL = env.GEMINI_MODEL || 'gemini-3.8-flash,gemini-flash-lite-latest';
 // Pause entre deux appels Gemini, pour rester sous le quota gratuit.
 const GEMINI_DELAY_MS = Number(env.GEMINI_DELAY_MS || 7000);
 const TARGET_HOUR = Number(env.TARGET_HOUR || 7);

@@ -49,22 +49,14 @@ export function fallbackDigest(articles, maxPoints = 5) {
   };
 }
 
-/**
- * Appelle l'API Gemini, avec nouvelles tentatives sur les erreurs
- * temporaires (429 quota, 5xx).
- */
-export async function summarize(channel, articles, { apiKey, model, maxPoints = 5, retries = 3 }) {
+async function callModel(model, body, apiKey, articles, retries) {
   const url = `${API_BASE}/${model}:generateContent`;
-  const body = {
-    contents: [{ role: 'user', parts: [{ text: buildPrompt(channel, articles, maxPoints) }] }],
-    generationConfig: { responseMimeType: 'application/json', temperature: 0.4 },
-  };
-
   for (let attempt = 1; ; attempt++) {
     const res = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
       body: JSON.stringify(body),
+      signal: AbortSignal.timeout(60_000),
     });
     if (res.ok) {
       const data = await res.json();
@@ -73,8 +65,33 @@ export async function summarize(channel, articles, { apiKey, model, maxPoints = 
     }
     const retryable = res.status === 429 || res.status >= 500;
     if (!retryable || attempt >= retries) {
-      throw new Error(`Gemini HTTP ${res.status} : ${(await res.text()).slice(0, 300)}`);
+      const err = new Error(`Gemini ${model} HTTP ${res.status} : ${(await res.text()).slice(0, 200)}`);
+      err.status = res.status;
+      throw err;
     }
-    await sleep(attempt * 15_000);
+    await sleep(2 ** attempt * 5_000); // 10 s, 20 s, 40 s
   }
+}
+
+/**
+ * Appelle l'API Gemini. Erreurs temporaires (429 quota, 503 surcharge) :
+ * nouvelles tentatives, puis passage au modèle de secours suivant.
+ * `model` peut être une liste de modèles séparés par des virgules.
+ */
+export async function summarize(channel, articles, { apiKey, model, maxPoints = 5, retries = 3 }) {
+  const body = {
+    contents: [{ role: 'user', parts: [{ text: buildPrompt(channel, articles, maxPoints) }] }],
+    generationConfig: { responseMimeType: 'application/json', temperature: 0.4 },
+  };
+  const models = String(model).split(',').map((m) => m.trim()).filter(Boolean);
+  let lastError;
+  for (const m of models) {
+    try {
+      return await callModel(m, body, apiKey, articles, retries);
+    } catch (err) {
+      lastError = err;
+      if (models.length > 1) console.warn(`  ⚠️  ${err.message.split(':')[0]}, essai du modèle suivant.`);
+    }
+  }
+  throw lastError;
 }
