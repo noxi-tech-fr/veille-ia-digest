@@ -73,8 +73,8 @@ test('la config respecte les limites Discord', () => {
   const names = [...Object.values(community).flatMap((g) => g.channels), ...allTopicChannels].map((c) => c.name);
   assert.equal(new Set(names).size, names.length, 'noms de salons uniques');
   assert.equal(new Set(allTopicChannels.map((c) => c.key)).size, allTopicChannels.length, 'clés uniques');
-  assert.ok(topics.length <= 15, '15 questions d’onboarding maximum');
-  for (const cat of topics) assert.ok(cat.channels.length <= 12, `${cat.name} : 12 options maximum`);
+  assert.ok(topics.length <= 12, '12 réponses maximum à la question d’onboarding');
+  for (const cat of topics) assert.ok(cat.label && cat.label.length <= 50 && cat.emoji, cat.name);
   for (const ch of allTopicChannels) {
     assert.ok(ch.name.length <= 100 && ch.name === ch.name.toLowerCase() && !/\s/.test(ch.name), ch.name);
     assert.ok(ch.feeds.length > 0 && ch.title.length <= 50 && ch.description.length <= 100, ch.key);

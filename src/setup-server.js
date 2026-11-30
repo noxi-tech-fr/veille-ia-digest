@@ -22,7 +22,7 @@ import {
   GuildOnboardingPromptType,
   SnowflakeUtil,
 } from 'discord.js';
-import { community, topics, rulesText } from '../config/topics.js';
+import { community, topics, rulesText, onboardingQuestion } from '../config/topics.js';
 import { WEBHOOK_NAME } from './lib/discord.js';
 
 const { DISCORD_TOKEN, DISCORD_GUILD_ID } = process.env;
@@ -106,28 +106,36 @@ async function enableCommunity(guild, rules, updates) {
   });
 }
 
+/**
+ * Discord limite le nombre de questions d'onboarding : on pose donc une
+ * seule question, avec une réponse par catégorie qui affiche tous ses salons.
+ * Les membres peuvent ensuite affiner salon par salon via « Parcourir les salons ».
+ */
 async function setupOnboarding(guild, defaultChannels, topicChannels, withEmoji = true) {
-  const prompts = topics.map((cat) => ({
-    title: cat.prompt,
-    type: GuildOnboardingPromptType.MultipleChoice,
-    singleSelect: false,
-    required: false,
-    inOnboarding: true,
-    options: cat.channels.map((ch) => ({
-      // Discord exige un identifiant, même pour une nouvelle option.
-      id: SnowflakeUtil.generate().toString(),
-      title: ch.title,
-      description: ch.description,
-      ...(withEmoji ? { emoji: ch.emoji } : {}),
-      channels: [topicChannels.get(ch.key).id],
-      roles: [],
-    })),
+  const options = topics.map((cat) => ({
+    // Discord exige un identifiant, même pour une nouvelle option.
+    id: SnowflakeUtil.generate().toString(),
+    title: cat.label,
+    description: cat.channels.map((ch) => ch.title).join(', ').slice(0, 100),
+    ...(withEmoji ? { emoji: cat.emoji } : {}),
+    channels: cat.channels.map((ch) => topicChannels.get(ch.key).id),
+    roles: [],
   }));
   await guild.editOnboarding({
     enabled: true,
     mode: GuildOnboardingMode.OnboardingDefault,
     defaultChannels: defaultChannels.map((c) => c.id),
-    prompts,
+    prompts: [
+      {
+        id: SnowflakeUtil.generate().toString(),
+        title: onboardingQuestion,
+        type: GuildOnboardingPromptType.MultipleChoice,
+        singleSelect: false,
+        required: false,
+        inOnboarding: true,
+        options,
+      },
+    ],
   });
 }
 

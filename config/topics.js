@@ -12,6 +12,8 @@
 
 export const serverName = 'Veille & Co';
 
+export const onboardingQuestion = 'Quels sujets veux-tu suivre ?';
+
 /** Salons d'accueil et de discussion, créés en premier. */
 export const community = {
   welcome: {
@@ -66,14 +68,15 @@ export const rulesText = [
 ].join('\n');
 
 /**
- * Catégories thématiques. `prompt` est la question affichée dans
- * l'onboarding Discord pour choisir les salons de la catégorie.
+ * Catégories thématiques. Chaque catégorie est une réponse possible à la
+ * question d'onboarding « Quels sujets veux-tu suivre ? » (12 au maximum).
  */
 export const topics = [
   {
     key: 'tech',
     name: '🤖 TECH & IA',
-    prompt: 'Tech & IA : qu’est-ce qui t’intéresse ?',
+    label: 'Tech & IA',
+    emoji: '🤖',
     channels: [
       {
         key: 'ia',
@@ -145,7 +148,8 @@ export const topics = [
   {
     key: 'jobs',
     name: '🎓 ÉTUDES & EMPLOI',
-    prompt: 'Études & emploi : qu’est-ce qui t’intéresse ?',
+    label: 'Études & emploi',
+    emoji: '🎓',
     channels: [
       {
         key: 'alternance',
@@ -173,7 +177,8 @@ export const topics = [
   {
     key: 'news',
     name: '🌍 ACTUALITÉS',
-    prompt: 'Actualités : qu’est-ce qui t’intéresse ?',
+    label: 'Actualités',
+    emoji: '🌍',
     channels: [
       {
         key: 'france',
@@ -214,7 +219,8 @@ export const topics = [
   {
     key: 'science',
     name: '🔬 SCIENCES & PLANÈTE',
-    prompt: 'Sciences & planète : qu’est-ce qui t’intéresse ?',
+    label: 'Sciences & planète',
+    emoji: '🔬',
     channels: [
       {
         key: 'sciences',
@@ -256,7 +262,8 @@ export const topics = [
   {
     key: 'culture',
     name: '🎮 CULTURE & LOISIRS',
-    prompt: 'Culture & loisirs : qu’est-ce qui t’intéresse ?',
+    label: 'Culture & loisirs',
+    emoji: '🎮',
     channels: [
       {
         key: 'gaming',
