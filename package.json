@@ -1,0 +1,25 @@
+{
+  "name": "veille-ia-digest",
+  "version": "1.0.0",
+  "description": "Veille automatisée multi-sujets : flux RSS résumés par Gemini et publiés chaque matin sur un serveur Discord.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "setup": "node src/setup-server.js",
+    "digest": "node src/digest.js",
+    "digest:dry": "node src/digest.js --dry",
+    "digest:now": "node src/digest.js --force",
+    "check-feeds": "node src/check-feeds.js",
+    "test": "node --test test/*.test.js"
+  },
+  "author": "Justine Combeau",
+  "license": "MIT",
+  "dependencies": {
+    "discord.js": "^14.28.1",
+    "dotenv": "^18.0.10",
+    "rss-parser": "^3.13.0"
+  }
+}

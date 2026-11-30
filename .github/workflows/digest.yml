@@ -1,0 +1,40 @@
+name: Digest quotidien
+
+on:
+  schedule:
+    # 7 h à Paris : 6 h UTC en hiver, 5 h UTC en été.
+    # Les deux créneaux tournent, le script ne publie que s'il est 7 h à Paris.
+    - cron: '0 5 * * *'
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'Salons à publier, séparés par des virgules (ex. ia,automation). Vide = tous.'
+        required: false
+        default: ''
+
+concurrency:
+  group: digest
+  cancel-in-progress: false
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Publier les digests sur Discord
+        run: npm run digest
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+          DISCORD_GUILD_ID: ${{ secrets.DISCORD_GUILD_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          # Un lancement manuel publie tout de suite, quelle que soit l'heure.
+          FORCE_RUN: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
+          ONLY: ${{ inputs.only }}
