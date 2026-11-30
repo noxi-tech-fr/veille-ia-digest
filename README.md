@@ -62,7 +62,7 @@ npm install
 cp .env.example .env   # puis remplis DISCORD_TOKEN, DISCORD_GUILD_ID et GEMINI_API_KEY
 npm run setup          # crée les salons, les webhooks, les règles et l'onboarding
 npm run digest:dry     # aperçu des digests dans la console, sans rien publier
-FORCE_RUN=1 npm run digest   # première publication
+npm run digest:now     # première publication, sans attendre 7 h
 ```
 
 ### 4. Automatiser avec GitHub Actions

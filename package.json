@@ -10,7 +10,8 @@
   "scripts": {
     "setup": "node src/setup-server.js",
     "digest": "node src/digest.js",
-    "digest:dry": "DRY_RUN=1 node src/digest.js",
+    "digest:dry": "node src/digest.js --dry",
+    "digest:now": "node src/digest.js --force",
     "check-feeds": "node src/check-feeds.js",
     "test": "node --test test/*.test.js"
   },

@@ -12,7 +12,10 @@ import { summarize, fallbackDigest } from './lib/gemini.js';
 import { discordApi, buildMessage, parisHour, WEBHOOK_NAME } from './lib/discord.js';
 
 const env = process.env;
-const DRY_RUN = env.DRY_RUN === '1' || env.DRY_RUN === 'true';
+const args = process.argv.slice(2);
+const flag = (name, envName) => args.includes(`--${name}`) || ['1', 'true'].includes(String(env[envName]).trim());
+// Options en arguments (--dry, --force) : fonctionnent sous Windows, Mac et Linux.
+const DRY_RUN = flag('dry', 'DRY_RUN');
 const LOOKBACK_HOURS = Number(env.LOOKBACK_HOURS || 24);
 const MAX_POINTS = Number(env.MAX_POINTS || 5);
 const MODEL = env.GEMINI_MODEL || 'gemini-2.5-flash';
@@ -63,7 +66,7 @@ async function publish(target, message, token) {
 }
 
 async function main() {
-  const manual = env.FORCE_RUN === '1' || env.FORCE_RUN === 'true';
+  const manual = flag('force', 'FORCE_RUN');
   if (!manual && !DRY_RUN && parisHour() !== TARGET_HOUR) {
     // Le workflow tourne à 5 h et 6 h UTC pour couvrir l'heure d'été et
     // l'heure d'hiver : on ne publie que si c'est bien 7 h à Paris.
