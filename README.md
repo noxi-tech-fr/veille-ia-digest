@@ -2,11 +2,13 @@
 
 Chaque matin à 7 h, un bot lit des dizaines de flux RSS, demande à **Gemini** d'en tirer l'essentiel et publie un résumé dans chaque salon thématique d'un **serveur Discord ouvert à tous**. Chaque membre choisit les sujets qu'il veut suivre, de l'IA générative au sport.
 
+[![Rejoindre le serveur Discord](https://img.shields.io/badge/Discord-Rejoindre%20Veille%20%26%20Co-5865F2?logo=discord&logoColor=white)](https://discord.gg/jHpq4nS7bb)
+
 > Projet n°1 de mon défi « 10 projets IA en 10 semaines ». Stack : Node.js, discord.js, API Gemini, GitHub Actions.
 
 ## Ce que fait le projet
 
-- **Installation du serveur en une commande** : le bot crée les catégories, 22 salons de veille, les salons de discussion, un webhook par salon et les règles. Il active aussi le mode Communauté.
+- **Installation du serveur en une commande** : le bot crée les catégories, 18 salons de veille (50 flux RSS), les salons de discussion, un webhook par salon et les règles. Il active aussi le mode Communauté.
 - **Chacun suit ses sujets** : l'onboarding Discord demande aux nouveaux membres ce qui les intéresse et n'affiche que ces salons. On peut changer d'avis à tout moment dans « Salons et rôles ».
 - **Un digest par salon, tous les matins** : 5 actus maximum, chacune résumée en 1 ou 2 phrases avec un lien vers l'article.
 - **Sans serveur à héberger** : tout tourne dans GitHub Actions, gratuitement.
