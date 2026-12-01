@@ -30,6 +30,8 @@ flowchart LR
 | `src/setup-server.js` | Installe ou met à jour le serveur (idempotent). |
 | `src/digest.js` | Collecte, résume et publie les digests. |
 | `src/check-feeds.js` | Vérifie que chaque flux RSS répond. |
+| `config/roles.js` | Rôles d'équipe, rangs et rôles de sujets. |
+| `src/ranks.js` | Compte les messages et attribue les rangs. |
 | `src/lib/` | RSS, appel Gemini, API Discord. |
 | `.github/workflows/digest.yml` | Planification quotidienne. |
 
@@ -42,6 +44,17 @@ flowchart LR
 | 🌍 Actualités | France, monde, économie |
 | 🔬 Sciences & planète | Sciences, santé, environnement |
 | 🎮 Culture & loisirs | Jeux vidéo, cinéma & séries, livres & manga, musique, sport |
+
+## Les rôles
+
+| Rôle | Comment on l'obtient |
+| --- | --- |
+| 👑 Créatrice | Attribué automatiquement à la propriétaire du serveur |
+| 🛡️ Modération | Donné à la main aux modérateurs (Paramètres du serveur → Membres). Accès à l'espace privé 🛡️ MODÉRATION |
+| 🌱 Nouveau · 🙂 Membre · 🦉 Aîné | Selon le nombre de messages : 1, 10 puis 100. Mis à jour toutes les heures |
+| 🤖 Tech & IA, 🌍 Actualités… | Choisis dans l'onboarding ou dans « Salons et rôles ». Chaque rôle ouvre les salons de sa catégorie |
+
+Les rangs sont calculés par `npm run ranks`, lancé toutes les heures par GitHub Actions. Le bot lit les nouveaux messages des salons de discussion et des fils, met à jour un compteur, puis ajoute le bon rôle et retire l'ancien. Le compteur est un fichier JSON que le bot garde dans le salon privé 🤖・données-bot : pas de base de données ni de serveur à héberger. Les seuils se changent dans `config/roles.js`.
 
 ## Installation
 

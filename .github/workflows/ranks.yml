@@ -1,0 +1,28 @@
+name: Rangs des membres
+
+on:
+  schedule:
+    # Toutes les heures (à la 17e minute, pour éviter les heures pleines très chargées).
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: ranks
+  cancel-in-progress: false
+
+jobs:
+  ranks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Compter les messages et attribuer les rangs
+        run: npm run ranks
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+          DISCORD_GUILD_ID: ${{ secrets.DISCORD_GUILD_ID }}

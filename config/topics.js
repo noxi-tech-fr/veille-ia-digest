@@ -65,6 +65,11 @@ export const rulesText = [
   '3. Les salons de veille sont en lecture seule : réagis avec un emoji ou ouvre un fil pour en discuter.',
   '4. Cite tes sources quand tu partages une info.',
   '5. Les résumés sont générés par IA à partir de flux RSS publics : vérifie l’article d’origine avant de le relayer.',
+  '',
+  '**Rôles**',
+  '👑 Créatrice et 🛡️ Modération : l’équipe qui veille au bon fonctionnement du serveur.',
+  'Rangs selon ta participation : 🌱 Nouveau dès ton 1er message, 🙂 Membre à 10 messages, 🦉 Aîné à 100 messages (mis à jour toutes les heures).',
+  'Rôles de sujets : ils t’ouvrent les salons de veille qui t’intéressent. Change-les quand tu veux dans **Salons et rôles**.',
 ].join('\n');
 
 /**
