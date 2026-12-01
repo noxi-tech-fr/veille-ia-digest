@@ -13,6 +13,7 @@
     "digest:dry": "node src/digest.js --dry",
     "digest:now": "node src/digest.js --force",
     "check-feeds": "node src/check-feeds.js",
+    "ranks": "node src/ranks.js",
     "test": "node --test test/*.test.js"
   },
   "author": "Justine Combeau",
