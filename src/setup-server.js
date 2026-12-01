@@ -87,7 +87,7 @@ function modOverwrites(guild, roles) {
 async function ensureRole(guild, spec) {
   const data = {
     name: spec.name,
-    color: spec.color ?? 0,
+    colors: { primaryColor: spec.color ?? 0 },
     hoist: Boolean(spec.hoist),
     mentionable: false,
     permissions: (spec.permissions ?? []).map((p) => P[p]),
@@ -104,7 +104,7 @@ async function orderRoles(guild, ordered) {
   try {
     await guild.roles.setPositions(ordered.map((role, i) => ({ role, position: Math.max(top - 1 - i, 1) })));
   } catch (err) {
-    console.warn(`  ⚠️  Ordre des rôles non modifié (${err.message}). Tu peux les ranger à la main dans Paramètres → Rôles.`);
+    console.warn(`  ⚠️  Ordre des rôles non modifié (${err.message}). Range-les à la main dans Paramètres du serveur → Rôles, en gardant le rôle du bot tout en haut.`);
   }
 }
 
