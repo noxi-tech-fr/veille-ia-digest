@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo.png" width="140" alt="Logo du projet"></p>
+
 # 🗞️ Veille & Co : la veille automatisée sur Discord
 
 Chaque matin à 7 h, un bot lit des dizaines de flux RSS, demande à **Gemini** d'en tirer l'essentiel et publie un résumé dans chaque salon thématique d'un **serveur Discord ouvert à tous**. Chaque membre choisit les sujets qu'il veut suivre, de l'IA générative au sport.
